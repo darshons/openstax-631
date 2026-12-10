@@ -1,0 +1,16 @@
+{
+  "name": "elec631-integrated",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import": "python3 -I scripts/import.py",
+    "start": "node server/index.mjs",
+    "test": "node --test server/*.test.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "http-proxy-middleware": "^3.0.3"
+  }
+}

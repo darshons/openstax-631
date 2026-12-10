@@ -1,0 +1,6 @@
+# Add inside the lab.darshon.com site block, then: sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+# The app keeps the /631 prefix itself (BASE_PATH=/631) and handles the class password.
+redir /631 /631/
+handle /631/* {
+	reverse_proxy 127.0.0.1:8640
+}

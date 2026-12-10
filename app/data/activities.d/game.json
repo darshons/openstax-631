@@ -1,0 +1,101 @@
+{
+ "concepts": [
+  "c02",
+  "c03",
+  "c04",
+  "c06",
+  "c07",
+  "c08",
+  "c09",
+  "c10"
+ ],
+ "game": {
+  "id": "hex-settlers-island-crosses",
+  "name": "Hex Settlers: Island Crosses",
+  "engine": "Hex Settlers",
+  "section": "12.2"
+ },
+ "source": "g1",
+ "levels": [
+  {
+   "id": "hidden-alleles",
+   "name": "What the coat hides",
+   "kind": "breed",
+   "region": "ember-hills",
+   "g1": "genotype-phenotype",
+   "concept": "c02"
+  },
+  {
+   "id": "carrier-crosses",
+   "name": "Crossing carriers",
+   "kind": "breed",
+   "region": "ember-hills",
+   "g1": "monohybrid-cross",
+   "concept": "c03"
+  },
+  {
+   "id": "test-the-unknown",
+   "name": "Test-cross the unknown",
+   "kind": "test",
+   "region": "ember-hills",
+   "g1": "test-cross",
+   "concept": "c04"
+  },
+  {
+   "id": "in-between-coats",
+   "name": "In-between coats",
+   "kind": "breed",
+   "region": "rose-dunes",
+   "g1": "incomplete-dominance",
+   "concept": "c06"
+  },
+  {
+   "id": "both-alleles-show",
+   "name": "Both alleles show",
+   "kind": "breed",
+   "region": "speckle-coast",
+   "g1": "codominance",
+   "concept": "c07"
+  },
+  {
+   "id": "both-alleles-show-harder",
+   "name": "Both alleles show: harder",
+   "kind": "breed",
+   "region": "speckle-coast",
+   "g1": "codominance",
+   "concept": "c07"
+  },
+  {
+   "id": "many-coat-alleles",
+   "name": "More than two alleles",
+   "kind": "breed",
+   "region": "silver-vale",
+   "g1": "multiple-alleles",
+   "concept": "c08"
+  },
+  {
+   "id": "sons-and-daughters",
+   "name": "Sons and daughters differ",
+   "kind": "breed",
+   "region": "stripe-fen",
+   "g1": "x-linked",
+   "concept": "c09"
+  },
+  {
+   "id": "missing-offspring",
+   "name": "Offspring never born",
+   "kind": "breed",
+   "region": "curl-marsh",
+   "g1": "recessive-lethal",
+   "concept": "c10"
+  },
+  {
+   "id": "late-acting-allele",
+   "name": "A late-acting allele",
+   "kind": "breed",
+   "region": "old-grove",
+   "g1": "dominant-lethal",
+   "concept": "c10"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "fps": 30,
+ "segments": [
+  {
+   "id": "intro",
+   "dur": 10.78,
+   "stop": "gate"
+  },
+  {
+   "id": "map",
+   "dur": 11.98,
+   "stop": "map"
+  },
+  {
+   "id": "g2",
+   "dur": 17.1,
+   "stop": "g2"
+  },
+  {
+   "id": "g6",
+   "dur": 13.1,
+   "stop": "g6"
+  },
+  {
+   "id": "g3",
+   "dur": 16.06,
+   "stop": "g3"
+  },
+  {
+   "id": "g1",
+   "dur": 8.7,
+   "stop": "g1"
+  },
+  {
+   "id": "hub",
+   "dur": 20.06,
+   "stop": "hub"
+  },
+  {
+   "id": "outro",
+   "dur": 9.42,
+   "stop": "outro"
+  }
+ ]
+}

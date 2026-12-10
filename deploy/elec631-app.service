@@ -1,0 +1,13 @@
+[Unit]
+Description=ELEC 631 integrated system (127.0.0.1:8640, public at lab.darshon.com/631/ behind the class password)
+After=network.target
+
+[Service]
+WorkingDirectory=/home/darshon/elec631/app
+EnvironmentFile=/home/darshon/elec631/deploy/.env
+Environment=PORT=8640 BASE_PATH=/631 DB_PATH=/home/darshon/elec631/learners.sqlite G1_URL=http://127.0.0.1:8631
+ExecStart=/usr/bin/env node server/index.mjs
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,181 @@
+{
+ "book": "OpenStax Biology 2e",
+ "section": "12.2",
+ "title": "Characteristics and Traits",
+ "learningObjectives": {
+  "1": "Explain the relationship between genotypes and phenotypes in dominant and recessive gene systems",
+  "2": "Develop a Punnett square to calculate the expected proportions of genotypes and phenotypes in a monohybrid cross",
+  "3": "Explain the purpose and methods of a test cross",
+  "4": "Identify non-Mendelian inheritance patterns such as incomplete dominance, codominance, recessive lethals, multiple alleles, and sex linkage"
+ },
+ "concepts": [
+  {
+   "id": "c01",
+   "slug": "genes-alleles",
+   "name": "Genes, alleles and ploidy",
+   "lo": 1,
+   "objective": "Locate alleles on homologous chromosomes and trace haploid gametes to a diploid zygote.",
+   "prereqs": [],
+   "sources": {
+    "g2": "b2e-12-2-concept-01",
+    "g1": []
+   }
+  },
+  {
+   "id": "c02",
+   "slug": "genotype-phenotype",
+   "name": "Genotype, phenotype and dominance",
+   "lo": 1,
+   "objective": "Distinguish genotype from phenotype, homozygotes from heterozygotes, and dominance from allele loss.",
+   "prereqs": [
+    "c01"
+   ],
+   "sources": {
+    "g2": "b2e-12-2-concept-02",
+    "g1": [
+     "genotype-phenotype"
+    ]
+   }
+  },
+  {
+   "id": "c03",
+   "slug": "monohybrid-cross",
+   "name": "Monohybrid crosses and Punnett squares",
+   "lo": 2,
+   "objective": "Calculate gamete, genotype, and phenotype probabilities, including conditional F2 proportions.",
+   "prereqs": [
+    "c01",
+    "c02"
+   ],
+   "sources": {
+    "g2": "b2e-12-2-concept-03",
+    "g1": [
+     "monohybrid-cross"
+    ]
+   }
+  },
+  {
+   "id": "c04",
+   "slug": "test-cross",
+   "name": "Test crosses",
+   "lo": 3,
+   "objective": "Infer an unknown dominant-expressing genotype using a recessive tester and interpret finite samples.",
+   "prereqs": [
+    "c02",
+    "c03"
+   ],
+   "sources": {
+    "g2": "b2e-12-2-concept-04",
+    "g1": [
+     "test-cross"
+    ]
+   }
+  },
+  {
+   "id": "c05",
+   "slug": "pedigrees",
+   "name": "Pedigrees and carriers",
+   "lo": 3,
+   "objective": "Use a recessive pedigree to infer obligate carriers while retaining genuinely unknown genotypes.",
+   "prereqs": [
+    "c02",
+    "c03"
+   ],
+   "sources": {
+    "g2": "b2e-12-2-concept-05",
+    "g1": [
+     "pedigree-analysis"
+    ]
+   }
+  },
+  {
+   "id": "c06",
+   "slug": "incomplete-dominance",
+   "name": "Incomplete dominance",
+   "lo": 4,
+   "objective": "Predict intermediate heterozygotes and distinguish intermediate phenotype from irreversible allele blending.",
+   "prereqs": [
+    "c02",
+    "c03"
+   ],
+   "sources": {
+    "g2": "b2e-12-2-concept-06",
+    "g1": [
+     "incomplete-dominance"
+    ]
+   }
+  },
+  {
+   "id": "c07",
+   "slug": "codominance",
+   "name": "Codominance",
+   "lo": 4,
+   "objective": "Explain simultaneous expression of both alleles and predict distinct MN phenotypes.",
+   "prereqs": [
+    "c02",
+    "c03"
+   ],
+   "sources": {
+    "g2": "b2e-12-2-concept-07",
+    "g1": [
+     "codominance"
+    ]
+   }
+  },
+  {
+   "id": "c08",
+   "slug": "multiple-alleles",
+   "name": "Multiple alleles",
+   "lo": 4,
+   "objective": "Distinguish population diversity from individual copy number; interpret rabbit alleles, mutant dominance, and the haploid parasite example.",
+   "prereqs": [
+    "c01",
+    "c02"
+   ],
+   "sources": {
+    "g2": "b2e-12-2-concept-08",
+    "g1": [
+     "multiple-alleles",
+     "haploid-inheritance"
+    ]
+   }
+  },
+  {
+   "id": "c09",
+   "slug": "x-linked",
+   "name": "X-linked inheritance",
+   "lo": 4,
+   "objective": "Trace X-linked alleles by offspring sex, distinguish reciprocal crosses, and interpret carriers within the stated model.",
+   "prereqs": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "sources": {
+    "g2": "b2e-12-2-concept-09",
+    "g1": [
+     "x-linked",
+     "zw-sex-linkage"
+    ]
+   }
+  },
+  {
+   "id": "c10",
+   "slug": "lethal-alleles",
+   "name": "Lethal alleles",
+   "lo": 4,
+   "objective": "Distinguish recessive from dominant lethality, normalize survivor ratios, and explain delayed-onset transmission.",
+   "prereqs": [
+    "c02",
+    "c03"
+   ],
+   "sources": {
+    "g2": "b2e-12-2-concept-10",
+    "g1": [
+     "recessive-lethal",
+     "dominant-lethal"
+    ]
+   }
+  }
+ ]
+}

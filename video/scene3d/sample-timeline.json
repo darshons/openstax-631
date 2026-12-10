@@ -1,0 +1,10 @@
+{"fps": 30, "segments": [
+  {"id": "intro", "dur": 13.0, "stop": "gate"},
+  {"id": "map", "dur": 15.0, "stop": "map"},
+  {"id": "practice", "dur": 16.0, "stop": "g2"},
+  {"id": "critique", "dur": 16.0, "stop": "g6"},
+  {"id": "experiment", "dur": 14.0, "stop": "g3"},
+  {"id": "game", "dur": 9.0, "stop": "g1"},
+  {"id": "hub", "dur": 19.0, "stop": "hub"},
+  {"id": "outro", "dur": 12.0, "stop": "outro"}
+]}

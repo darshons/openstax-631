@@ -1,0 +1,29 @@
+# Local runtime for the ELEC 631 group projects. Everything binds to 127.0.0.1 only.
+# No API keys are passed in: g1 plays its shipped games without one, g2 uses its offline tutor.
+name: elec631
+services:
+  g1:
+    build: ../repos/g1
+    image: elec631-g1
+    ports: ["127.0.0.1:8631:8000"]
+    environment:
+      GAME_AGENT_PIPELINE: "0"
+    volumes: ["g1-data:/app/data"]
+    restart: unless-stopped
+  g2:
+    image: node:22-bookworm
+    user: "1000:1000"
+    working_dir: /app
+    environment:
+      HOME: /tmp/home
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes: ["../repos/g2:/app"]
+    ports: ["127.0.0.1:3000:3000"]
+    command: >
+      sh -c "mkdir -p /tmp/home .patterncoach-data/try &&
+      ([ -d node_modules ] || npm ci) &&
+      npm run db:generate && npm run db:migrate:try && npm run db:seed:try &&
+      npm run dev"
+    restart: unless-stopped
+volumes:
+  g1-data:

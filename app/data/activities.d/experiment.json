@@ -1,0 +1,60 @@
+{
+ "concepts": [
+  "c01",
+  "c02",
+  "c03",
+  "c04"
+ ],
+ "plots": {
+  "testcross": {
+   "title": "Test cross: RR or Rr?",
+   "blurb": "Your plant has round peas. Choose a cross, predict, grow seeds and commit to a verdict.",
+   "concepts": [
+    "c04"
+   ],
+   "events": {
+    "verdict": [
+     "c04"
+    ],
+    "prediction": [
+     "c04"
+    ]
+   }
+  },
+  "inside": {
+   "title": "Inside the pea",
+   "blurb": "Look inside a pea plant: two gene copies, one per pollen grain or egg, and the Punnett square.",
+   "concepts": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "events": {
+    "build": [
+     "c02"
+    ],
+    "xray": [
+     "c02"
+    ],
+    "pollen": [
+     "c01"
+    ],
+    "grid": [
+     "c03"
+    ],
+    "share": [
+     "c03"
+    ]
+   }
+  }
+ },
+ "source": "g3",
+ "embed": "embed/g3/index.html",
+ "notMapped": {
+  "toaster": "Broken toaster (Biology 2e 1.1)",
+  "enzyme": "Enzyme lab (6.5)",
+  "linkage": "Linked genes (13.1 / 12.3)",
+  "dna": "DNA copying (14.3)",
+  "intro": "Find the hidden pea (no-biology intro round)"
+ }
+}

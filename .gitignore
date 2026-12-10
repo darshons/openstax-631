@@ -1,0 +1,17 @@
+repos/
+node_modules/
+dist/
+*.sqlite*
+deploy/.env
+deploy/up.log
+video/footage/
+video/build/
+video/audio/
+video/scene3d/node_modules/
+video/scene3d/frames*/
+*.mp4
+deploy/.elevenlabs
+video/audio-el/
+video/audio-kokoro/
+*.log
+STATE.md

@@ -1,0 +1,68 @@
+/* Critique the AI. Everything is scoped under .cl and uses the app's tokens.
+   The only fixed colours are inside .cl-fig: Group 6's figures were drawn for a light
+   palette, so the figure panel is white in both themes and gets that palette as CSS
+   variables (FIG_VARS, set inline by the component). */
+.cl i.g { font-family: Georgia, "Iowan Old Style", serif; font-style: italic; white-space: nowrap; }
+.cl i.g sup { font-size: 0.68em; line-height: 0; }
+
+.cl-resp { border: 2px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.cl-resp-h { display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.cl-text { padding: 14px; font-size: 1.05rem; line-height: 1.75; }
+.cl-claim { cursor: pointer; border-radius: 3px; padding: 1px; border-bottom: 1px dotted var(--muted); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cl-claim:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.cl-claim:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cl-claim.marked { background: color-mix(in srgb, var(--lv1) 38%, transparent); border-bottom: 1px solid var(--lv1); }
+.cl-locked .cl-claim { cursor: default; }
+.cl-locked .cl-claim:hover:not(.marked) { background: none; }
+.cl-reveal .cl-claim.err { text-decoration: underline wavy var(--bad); text-underline-offset: 4px; text-decoration-thickness: 1.5px; border-bottom-color: transparent; }
+.cl-cn { font-size: 0.65rem; color: var(--muted); vertical-align: super; margin-left: 2px; }
+.cl-marks { padding: 8px 14px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+
+.cl-verdicts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cl-verdicts button { text-align: left; text-transform: none; letter-spacing: 0; font-size: 1.1rem; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; }
+.cl-verdicts button span { font-family: var(--font); font-weight: 600; font-size: 0.85rem; color: var(--muted); }
+.cl-verdicts button[aria-pressed="true"] { border-color: #7bd9e8; background: var(--blue-bg); }
+.cl-keys { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cl-keys label { flex-direction: row; gap: 8px; align-items: flex-start; font-size: 0.95rem; }
+.cl-keys input { margin-top: 5px; }
+.cl-sec h4 { margin: 0 0 2px; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.cl-yours { white-space: pre-wrap; font-size: 0.9rem; }
+.cl-transfer summary { cursor: pointer; font-weight: 600; }
+.cl-transfer p { margin-top: 6px; }
+@media (max-width: 520px) { .cl-verdicts { grid-template-columns: 1fr; } }
+
+/* ---- figure panel: white, Group 6's light palette ---- */
+.cl-fig { background: #fff; color: var(--ink); padding: 14px 14px 6px; overflow-x: auto; border-bottom: 1px dashed var(--line); font-size: 0.85rem; }
+.cl-figcap { margin: 0 0 6px; font-size: 0.82rem; color: var(--muted); }
+.cl-fig .fig { display: block; width: 100%; min-width: 540px; height: auto; }
+.cl-fig .fig text { fill: var(--ink); font-family: var(--font); font-size: 13px; }
+.cl-fig .fig .tm { fill: var(--muted); font-size: 12px; }
+.cl-fig .fig .tt { font-weight: 600; }
+.cl-fig .fig .gsym { font-family: Georgia, "Iowan Old Style", serif; font-style: italic; }
+.cl-fig .fig .of { fill: var(--on-fill); }
+.cl-fig .fig .ln { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.cl-fig .fig .lnd { stroke: var(--muted); stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+.cl-fig .fig .grid { stroke: var(--line); stroke-width: 1; }
+.cl-fig .fig .obj { stroke: var(--stroke); stroke-width: 1.2; }
+.cl-fig .fig .cell { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1.2; }
+.cl-fig .fig .crease { fill: none; stroke: rgba(0, 0, 0, 0.38); stroke-width: 1.3; }
+.cl-fig .fig .shine { fill: rgba(255, 255, 255, 0.5); }
+.cl-fig .fig .box { fill: var(--surface-2); stroke: var(--line-strong); }
+.cl-fig .hit { cursor: pointer; outline: none; }
+.cl-fig .hit .hl { fill: transparent; stroke: transparent; stroke-width: 1.5; }
+.cl-fig .hit:hover .hl { fill: var(--hover); }
+.cl-fig .hit:focus-visible .hl { stroke: var(--accent); stroke-width: 2; }
+.cl-fig .hit.marked .hl { fill: var(--mark); stroke: var(--mark-edge); }
+.cl-reveal .cl-fig .hit.err .hl { stroke: var(--flag); stroke-width: 2.2; stroke-dasharray: 6 4; }
+.cl-locked .cl-fig .hit { cursor: default; }
+.cl-locked .cl-fig .hit:hover:not(.marked) .hl { fill: transparent; }
+.cl-fig .dtable { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 8px; color: var(--ink); }
+.cl-fig .dtable th { color: var(--muted); font-weight: 500; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-strong); }
+.cl-fig .dtable td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cl-fig .dtable tr.hit td { cursor: pointer; }
+.cl-fig .dtable tr.hit:hover td { background: var(--hover); }
+.cl-fig .dtable tr.hit:focus-visible td { box-shadow: inset 0 0 0 2px var(--accent); }
+.cl-fig .dtable tr.marked td, .cl-fig .dtable tr.hit.marked:hover td { background: var(--mark); }
+.cl-reveal .cl-fig .dtable tr.err td { box-shadow: inset 0 -2px 0 var(--flag); }
+.cl-locked .cl-fig .dtable tr.hit td { cursor: default; }
+.cl-fig .dtable td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }

@@ -1,0 +1,178 @@
+<title>631 Before and After</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one column of group sections; each is a before/after screenshot pair, then kept / changed / left out. */
+:root {
+  --bg: #f4f6f5; --card: #ffffff; --fg: #18211f; --muted: #5d6b67; --line: #dbe2df;
+  --before: #8a6d1f; --after: #1c6b55; --warn: #a2452c; --chip: #e8eeeb;
+  --display: "Space Grotesk", system-ui, sans-serif; --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121716; --card: #1a2120; --fg: #e7eeeb; --muted: #9aaaa5; --line: #2b3533;
+  --before: #d9b65a; --after: #63c9a8; --warn: #e58d73; --chip: #232c2a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121716; --card: #1a2120; --fg: #e7eeeb; --muted: #9aaaa5; --line: #2b3533;
+  --before: #d9b65a; --after: #63c9a8; --warn: #e58d73; --chip: #232c2a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.35rem; } h3 { font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; font-family: var(--body); font-weight: 600; }
+p { margin: 0; max-width: 72ch; } .muted { color: var(--muted); }
+a { color: var(--after); }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { text-decoration: none; background: var(--chip); color: var(--fg); padding: 5px 11px; border-radius: 99px; font-size: .85rem; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+.head { display: flex; flex-direction: column; gap: 6px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+figure img { width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; background: #fff; }
+figcaption { font-size: .82rem; color: var(--muted); }
+.tag { font-weight: 600; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+.tag.b { color: var(--before); } .tag.a { color: var(--after); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.cols > div { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.cols h3.k { color: var(--after); } .cols h3.c { color: var(--before); } .cols h3.o { color: var(--warn); }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+code { font: .85em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--chip); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.open { font-size: .88rem; color: var(--muted); }
+.tablewrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 560px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <h1>ELEC 631: each app, before and after</h1>
+    <p class="muted">Left is the group's own app as they submitted it, running from their repo. Right is where that work sits in the merged app. No group repo was edited; everything is copied or imported from it.</p>
+    <nav><a href="#g1">Group 1</a><a href="#g2">Group 2</a><a href="#g3">Group 3</a><a href="#g6">Group 6</a><a href="#shared">What is shared</a><a href="#open">Open the originals</a></nav>
+  </header>
+
+  <section id="g2">
+    <div class="head"><h2>Group 2 · AdaptivePath</h2>
+      <p class="muted">A Next.js tutor app (a fork of a LeetCode interview coach) with 3,820 questions over eight units, a tutor panel and a PDF textbook reader.</p></div>
+    <div class="pair">
+      <figure><img src="img/g2-before.jpg" alt="AdaptivePath practice page with tutor panel"><figcaption><span class="tag b">Before</span> Their practice page with the tutor workspace.</figcaption></figure>
+      <figure><img src="img/g2-after.jpg" alt="Practice tab in the merged app"><figcaption><span class="tag a">After</span> The Practice tab, rebuilt in the merged app's UI.</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3 class="k">Kept</h3><ul>
+        <li>Their ten 12.2 concepts and prerequisite links. These became the concept map for the whole app.</li>
+        <li>All 320 questions for 12.2, with explanations and the textbook quote behind each answer.</li>
+        <li>Their extracted textbook passages (61) and 12 figures, shown on every concept's Read tab.</li>
+        <li>Their mastery rules (<code>bio-l2-v1</code>: four levels plus a 0 to 100 stability score), now applied to every activity, not only their questions.</li></ul></div>
+      <div><h3 class="c">Changed</h3><ul>
+        <li>Their server is not used. The data and rules are imported; the page is rewritten.</li>
+        <li>Next question is picked by Group 6's sampler (about 70% predicted success) instead of their fixed easy/medium/hard ladder.</li>
+        <li>80 true/false items from the Rasch team share the same pool.</li>
+        <li>One learner per name. Their app has a single shared learner for everyone.</li></ul></div>
+      <div><h3 class="o">Left out</h3><ul>
+        <li>The live AI tutor (needs an API key). A hint that points to the textbook passage stands in.</li>
+        <li>The other seven units, timed sets, onboarding survey, mistake collection, daily note.</li>
+        <li>All the inherited LeetCode pages.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="g6">
+    <div class="head"><h2>Group 6 · Critical Lens</h2>
+      <p class="muted">Static pages where an AI tutor's explanation is either accurate or has one planted error, and the learner accepts it or flags where it is wrong. Plus Devan Shan's Rasch model repo.</p></div>
+    <div class="pair">
+      <figure><img src="img/g6-before.jpg" alt="Critical Lens workbench with item grid"><figcaption><span class="tag b">Before</span> Their workbench: a 78-item grid for 12.2.</figcaption></figure>
+      <figure><img src="img/g6-after.jpg" alt="Critique tab in the merged app"><figcaption><span class="tag a">After</span> The Critique tab, one item at a time, per concept.</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3 class="k">Kept</h3><ul>
+        <li>All 78 items for 12.2 with their original figures and tables, extracted from their page by a script.</li>
+        <li>Their grading rule exactly: right verdict, and if flawed, the error located with at most one extra mark.</li>
+        <li>Their feedback: corrected version, textbook evidence, principle, self-check list, transfer question.</li>
+        <li>Their probit Rasch engine, vendored unchanged. It now estimates ability from every activity and picks practice questions too.</li></ul></div>
+      <div><h3 class="c">Changed</h3><ul>
+        <li>Rebuilt in the merged UI. Each item is tagged to one or two of the ten concepts (my reading; not checked by an expert).</li>
+        <li>Items are offered per concept instead of as one 78-item grid.</li>
+        <li>Results go to the server's learner model instead of the browser's local storage.</li>
+        <li>A wrong answer logs the item's misconception label for the learner and the class view.</li></ul></div>
+      <div><h3 class="o">Left out</h3><ul>
+        <li>The 5.2 and 12.3 banks, the answer-key mode, CSV export, the revise box and related-item links.</li>
+        <li>20 of the 100 true/false items (pleiotropy and epistasis are outside the ten concepts).</li>
+        <li>The R fitting script itself; only its model is used, through Group 6's JavaScript port.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="g3">
+    <div class="head"><h2>Group 3 · Hypothesis Bench</h2>
+      <p class="muted">One HTML file: a 3D farm with six experiment plots. Pick an experiment, predict, run it on simulated data, commit to a verdict.</p></div>
+    <div class="pair">
+      <figure><img src="img/g3-before.jpg" alt="Hypothesis Bench farm with six plots"><figcaption><span class="tag b">Before</span> Their farm, with all six plots.</figcaption></figure>
+      <figure><img src="img/g3-after.jpg" alt="Experiment tab showing the test cross"><figcaption><span class="tag a">After</span> The Experiment tab opens the test cross directly.</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3 class="k">Kept</h3><ul>
+        <li>Their page runs as their own code, inside a frame. Look, simulation and grading are untouched.</li>
+        <li>The two 12.2 plots: the test cross and Inside the pea.</li></ul></div>
+      <div><h3 class="c">Changed (six patches to a copy, 34 lines differ)</h3><ul>
+        <li>A <code>?plot=</code> switch that skips the title, intro and farm and opens one plot.</li>
+        <li>Every logged answer is also sent to the merged app, which turns verdicts and checks into learner-model events.</li>
+        <li>Finishing a plot replays it instead of returning to the farm; the Farm and Save buttons are hidden.</li>
+        <li>The credit link went through a Rice email redirect; it now points straight at openstax.org.</li></ul></div>
+      <div><h3 class="o">Left out</h3><ul>
+        <li>Toaster (1.1), enzyme (6.5), linked genes (13.1) and DNA copying (14.3): outside 12.2.</li>
+        <li>The farm, pets and sun points as navigation.</li>
+        <li>Known loophole kept as is: a one-seed "can't tell yet" verdict always grades as correct.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="g1">
+    <div class="head"><h2>Group 1 · OpenStax game agent</h2>
+      <p class="muted">A FastAPI server and React app. Learners play turn-based games built on one textbook section; instructors generate new games with Claude.</p></div>
+    <div class="pair">
+      <figure><img src="img/g1-before.jpg" alt="Hex Settlers in Group 1's own app"><figcaption><span class="tag b">Before</span> Hex Settlers in their app (the how-to-play dialog is open).</figcaption></figure>
+      <figure><img src="img/g1-after.jpg" alt="Play tab in the merged app"><figcaption><span class="tag a">After</span> The Play tab hosts the same game engine.</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3 class="k">Kept</h3><ul>
+        <li>Their server runs unmodified in a container. The game engine and its screen are theirs.</li>
+        <li>Hex Settlers: Island Crosses, the 12.2 game.</li>
+        <li>Their 117 quoted textbook facts, shown under "Key facts" on the Read tabs.</li></ul></div>
+      <div><h3 class="c">Changed</h3><ul>
+        <li>A new host page talks to their server through a proxy that allows only the play routes.</li>
+        <li>Each graded cross or test cross is reported to the learner model under the concept of the level it was played on.</li>
+        <li>Opening Play from a concept starts the game at that concept's level.</li>
+        <li>Their twelve concepts are mapped onto the ten shared ones.</li></ul></div>
+      <div><h3 class="o">Left out</h3><ul>
+        <li>The instructor side: generating, editing and approving games, and their class dashboard. Not reachable through the merged app.</li>
+        <li>Heart Courier (40.3) and Helixle (14.3): outside 12.2.</li>
+        <li>No game level covers concepts 1 and 5, so Play is absent there.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="shared">
+    <div class="head"><h2>What is shared now</h2>
+      <p class="muted">These are the parts that did not exist in any single project.</p></div>
+    <div class="pair">
+      <figure><img src="img/merged-map.jpg" alt="Concept map in the merged app"><figcaption>One concept map: ten concepts under the textbook's four objectives.</figcaption></figure>
+      <figure><img src="img/merged-progress.jpg" alt="Progress page in the merged app"><figcaption>One progress record, with a column per activity.</figcaption></figure>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Shared piece</th><th>Where it came from</th><th>Who uses it now</th></tr></thead>
+      <tbody>
+        <tr><td>Concept map (10 concepts, prerequisites)</td><td>Group 2</td><td>All four activities</td></tr>
+        <tr><td>Mastery level and stability per concept</td><td>Group 2's rules</td><td>All four activities</td></tr>
+        <tr><td>Ability estimate and next-item picker</td><td>Group 6 and the Rasch model</td><td>Practice and Critique for picking; every activity feeds it</td></tr>
+        <tr><td>Textbook passages and figures</td><td>Group 2's extraction, Group 1's quoted facts</td><td>Read tab, practice feedback</td></tr>
+        <tr><td>Sign-in, class view, wrong-idea tally</td><td>New</td><td>Everyone</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="open">
+    <div class="head"><h2>Open the originals yourself</h2></div>
+    <ul>
+      <li><b>Group 3:</b> <a href="https://yashvakilna.github.io/Hypothesis_Bench_OpenStax/">yashvakilna.github.io/Hypothesis_Bench_OpenStax</a> (their own hosted copy)</li>
+      <li><b>Group 6:</b> <a href="https://munshisanowarraihan.github.io/critical-lens-workbench/">munshisanowarraihan.github.io/critical-lens-workbench</a> (their own hosted copy)</li>
+      <li><b>Group 1 and Group 2</b> run only on the server. Forward their ports to your laptop with <code>ssh -L 8631:127.0.0.1:8631 -L 3000:127.0.0.1:3000 yourserver</code>, then open <code>http://localhost:8631</code> (Group 1) and <code>http://localhost:3000</code> (Group 2; it only answers on port 3000).</li>
+      <li><b>Merged app:</b> add <code>-L 8640:127.0.0.1:8640</code> to the same command and open <code>http://localhost:8640/631/</code>, or use <code>lab.darshon.com/631/</code> once the Caddy route is in.</li>
+    </ul>
+    <p class="open">Source for every change: <code>/home/darshon/elec631/app</code>. The importers are in <code>app/scripts/</code> and each activity is in <code>app/web/src/activities/</code>.</p>
+  </section>
+</div>
