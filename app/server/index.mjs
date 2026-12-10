@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 import express from "express";
 import { createProxyMiddleware, fixRequestBody } from "http-proxy-middleware";
 import { buildModel, pickItem, recommend } from "./model.mjs";
+import { PROVIDERS, askTutor, tutorSystem } from "./tutor.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = path.join(ROOT, "data");
@@ -201,6 +202,18 @@ r.post("/api/practice/answer", (req, res) => {
   });
 });
 // A hint points at the textbook passage behind the item without giving the answer.
+// Live tutor. The key is the learner's own, sent with the request and passed on; it is not stored or logged.
+r.post("/api/practice/tutor", async (req, res) => {
+  const item = practiceById.get(req.body?.itemId);
+  const { provider, key, messages, option, reasoning, model } = req.body || {};
+  if (!item) return res.status(404).json({ error: "No such item." });
+  if (!PROVIDERS[provider] || typeof key !== "string" || key.length < 10 || key.length > 300) return res.status(400).json({ error: "Add an API key first." });
+  if (!Array.isArray(messages) || messages.length === 0) return res.status(400).json({ error: "Ask a question." });
+  try {
+    const reply = await askTutor({ provider, key, messages, model, system: tutorSystem(item, String(option || "").slice(0, 4), String(reasoning || "").slice(0, 600)) });
+    res.json({ reply });
+  } catch (e) { res.status(502).json({ error: e.message || "The tutor could not answer." }); }
+});
 r.get("/api/practice/hint", (req, res) => {
   const item = practiceById.get(req.query.itemId);
   if (!item) return res.status(404).json({ error: "No such item." });

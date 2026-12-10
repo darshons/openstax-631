@@ -45,7 +45,7 @@ The group repos are expected in `repos/g1`, `repos/g2`, `repos/g3`, `repos/g6` a
 
 ## What is not done
 
-- Group 2's live AI tutor is not included. It needs an API key. Practice has a textbook-pointer hint instead.
+- The live tutor in Practice is a short rewrite of Group 2's idea (it sees the question and your pick, and guides without giving the answer), not their full tutor. Each tester pastes their own Anthropic, OpenAI or DeepSeek key. It was checked with invalid keys only, so a real conversation has not been tested.
 - Only section 12.2 is merged. Group 2 has seven more units, Group 6 has banks for 5.2 and 12.3, and Group 3 has four experiments outside 12.2.
 - Group 3's page and Group 1's game engine still run as their own code inside the app. Only their results are merged.
 - The concept tags on Group 6's items and Group 3's steps were assigned by reading each one. No subject expert has checked them.

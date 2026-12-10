@@ -141,3 +141,13 @@ th { font-family: var(--display); font-weight: 400; font-size: 0.8rem; text-tran
 .legend span { margin-right: 14px; } .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
 .embed { width: 100%; border: 2px solid var(--line); border-radius: var(--radius); background: #fff; }
 @media (max-width: 640px) { .top { gap: 10px; padding: 10px 14px; justify-content: space-between; } .top nav { order: 3; flex: 1 0 100%; } .top nav a { padding: 6px 10px; font-size: 0.82rem; } }
+
+/* ---- live tutor ---- */
+.tutor { border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.tutor summary { cursor: pointer; font-family: var(--display); color: var(--accent); } .tutor[open] summary { margin-bottom: 12px; }
+.tutor-row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.tutor-title { font-family: var(--display); font-weight: 400; font-size: 1.1rem; }
+.bubble { max-width: 85%; padding: 10px 14px; border-radius: 16px; white-space: pre-wrap; font-size: 0.98rem; }
+.bubble.user { align-self: flex-end; background: var(--blue-bg); border-bottom-right-radius: 4px; }
+.bubble.assistant { align-self: flex-start; background: var(--soft); border: 2px solid var(--line); border-bottom-left-radius: 4px; }
+.tutor form.row input { flex: 1; }

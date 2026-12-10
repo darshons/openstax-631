@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, url, type Model } from "../api";
 import { useStore } from "../store";
 import type { ActivityProps } from "./types";
+import Tutor from "./Tutor";
 
 interface Item {
   id: string;
@@ -33,9 +34,10 @@ export default function Practice({ concept }: ActivityProps) {
   const [hint, setHint] = useState<{ subsection: string | null; page: number | null } | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
+  const [tutored, setTutored] = useState(false);
 
   const load = useCallback(async () => {
-    setResult(null); setChoice(""); setReasoning(""); setHint(null); setError("");
+    setResult(null); setChoice(""); setReasoning(""); setHint(null); setError(""); setTutored(false);
     try { setNext(await api.get<Next>(`api/practice/next?concept=${concept.id}`)); }
     catch (e) { setError((e as Error).message); }
   }, [concept.id]);
@@ -46,7 +48,7 @@ export default function Practice({ concept }: ActivityProps) {
   const { item } = next;
 
   const submit = async () => {
-    const r = await api.post<Result>("api/practice/answer", { itemId: item.id, option: choice, reasoning, usedHint: !!hint });
+    const r = await api.post<Result>("api/practice/answer", { itemId: item.id, option: choice, reasoning, usedHint: !!hint || tutored });
     setResult(r);
     setModel(r.model);
   };
@@ -83,6 +85,7 @@ export default function Practice({ concept }: ActivityProps) {
             <button className="primary" disabled={!choice} onClick={submit}>Check answer</button>
             {!hint && <button onClick={showHint}>Hint</button>}
           </div>
+          <Tutor key={item.id} itemId={item.id} option={choice} reasoning={reasoning} onUsed={() => setTutored(true)} />
         </>
       )}
       {result && (
